@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusERP 企業資源規劃系統 - 產品列表與庫存管理</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/myall.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           NexusERP 企業級統一視覺設計規範（深藍、灰、白為主色調）
+           ========================================================================== */
+        :root {
+            --erp-navy-dark: #0f2342;
+            --erp-navy-primary: #1b3b6f;
+            --erp-navy-light: #2c5282;
+            --erp-slate-900: #1e293b;
+            --erp-slate-700: #334155;
+            --erp-slate-500: #64748b;
+            --erp-slate-200: #e2e8f0;
+            --erp-slate-100: #f1f5f9;
+            --erp-bg-body: #f4f6f9;
+            --erp-white: #ffffff;
+
+            --erp-success-bg: #dcfce7;
+            --erp-success-text: #166534;
+            --erp-warning-bg: #fef3c7;
+            --erp-warning-text: #92400e;
+            --erp-danger-bg: #fee2e2;
+            --erp-danger-text: #991b1b;
+            --erp-info-bg: #e0f2fe;
+            --erp-info-text: #075985;
+
+            --erp-radius-sm: 6px;
+            --erp-radius-md: 10px;
+            --erp-radius-lg: 14px;
+            --erp-shadow-sm: 0 1px 3px rgba(15, 35, 66, 0.06);
+            --erp-shadow-md: 0 4px 14px rgba(15, 35, 66, 0.08);
+            --erp-transition: all 0.2s ease;
+        }
+
+        body {
+            background-color: var(--erp-bg-body);
+            color: var(--erp-slate-900);
+            font-family: "Segoe UI", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.55;
+            min-height: 100vh;
+        }
+
+        /* 企業 ERP 頂部導覽列 */
+        .erp-navbar {
+            background-color: var(--erp-navy-dark) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: var(--erp-shadow-sm);
+            padding-top: 0.65rem;
+            padding-bottom: 0.65rem;
+        }
+
+        .erp-navbar .navbar-brand {
+            color: var(--erp-white);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            font-size: 1.15rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .erp-brand-badge {
+            background-color: var(--erp-navy-primary);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #93c5fd;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.15rem 0.45rem;
+            border-radius: var(--erp-radius-sm);
+            letter-spacing: 0.8px;
+        }
+
+        .erp-navbar .nav-link {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.92rem;
+            font-weight: 500;
+            padding: 0.5rem 0.9rem !important;
+            border-radius: var(--erp-radius-sm);
+            margin-right: 0.25rem;
+            transition: var(--erp-transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .erp-navbar .nav-link:hover {
+            color: var(--erp-white);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .erp-navbar .nav-link.active {
+            color: var(--erp-white);
+            background-color: var(--erp-navy-primary);
+            box-shadow: inset 0 -2px 0 #60a5fa;
+        }
+
+        /* 頁面標題、麵包屑與功能說明區 */
+        .erp-page-header {
+            background-color: var(--erp-white);
+            border: 1px solid var(--erp-slate-200);
+            border-radius: var(--erp-radius-md);
+            padding: 1.25rem 1.5rem;
+            margin-top: 1.5rem;
+            box-shadow: var(--erp-shadow-sm);
+        }
+
+        .erp-breadcrumb {
+            font-size: 0.82rem;
+            color: var(--erp-slate-500);
+            margin-bottom: 0.45rem;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .erp-breadcrumb a {
+            color: var(--erp-slate-500);
+            text-decoration: none;
+            transition: var(--erp-transition);
+        }
+
+        .erp-breadcrumb a:hover {
+            color: var(--erp-navy-primary);
+        }
+
+        .erp-page-title {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--erp-navy-dark);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .erp-page-desc {
+            font-size: 0.9rem;
+            color: var(--erp-slate-500);
+            margin: 0.35rem 0 0 0;
+        }
+
+        .btn-erp-header-action {
+            background-color: var(--erp-navy-primary);
+            border-color: var(--erp-navy-primary);
+            color: var(--erp-white);
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: var(--erp-radius-sm);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: var(--erp-transition);
+        }
+
+        .btn-erp-header-action:hover {
+            background-color: var(--erp-navy-light);
+            border-color: var(--erp-navy-light);
+            color: var(--erp-white);
+        }
+
+        /* KPI 統計卡片 */
+        .erp-kpi-card {
+            background-color: var(--erp-white);
+            border: 1px solid var(--erp-slate-200);
+            border-radius: var(--erp-radius-md);
+            padding: 1.15rem 1.25rem;
+            box-shadow: var(--erp-shadow-sm);
+            height: 100%;
+            transition: var(--erp-transition);
+        }
+
+        .erp-kpi-card:hover {
+            border-color: #cbd5e1;
+            box-shadow: var(--erp-shadow-md);
+        }
+
+        .erp-kpi-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .erp-kpi-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--erp-slate-500);
+            letter-spacing: 0.4px;
+            margin-bottom: 0.35rem;
+        }
+
+        .erp-kpi-value {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--erp-navy-dark);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
+        }
+
+        .erp-kpi-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--erp-radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .icon-navy {
+            background-color: #e2e8f0;
+            color: var(--erp-navy-primary);
+        }
+
+        .icon-info {
+            background-color: var(--erp-info-bg);
+            color: var(--erp-info-text);
+        }
+
+        .icon-success {
+            background-color: var(--erp-success-bg);
+            color: var(--erp-success-text);
+        }
+
+        .icon-warning {
+            background-color: var(--erp-warning-bg);
+            color: var(--erp-warning-text);
+        }
+
+        .erp-kpi-sub {
+            font-size: 0.78rem;
+            color: var(--erp-slate-500);
+            margin-top: 0.65rem;
+            padding-top: 0.55rem;
+            border-top: 1px dashed var(--erp-slate-200);
+        }
+
+        /* 企業資料表格卡片 */
+        .erp-table-card {
+            background-color: var(--erp-white);
+            border: 1px solid var(--erp-slate-200);
+            border-radius: var(--erp-radius-md);
+            box-shadow: var(--erp-shadow-sm);
+            overflow: hidden;
+            margin-top: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .erp-table-toolbar {
+            background-color: var(--erp-white);
+            border-bottom: 1px solid var(--erp-slate-200);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .erp-table-toolbar-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--erp-navy-dark);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .erp-table {
+            margin-bottom: 0;
+            border-color: var(--erp-slate-200);
+        }
+
+        .erp-table thead th {
+            background-color: var(--erp-navy-dark);
+            color: var(--erp-white);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            padding: 0.9rem 1rem;
+            border-color: rgba(255, 255, 255, 0.1);
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .erp-table tbody td {
+            padding: 0.9rem 1rem;
+            vertical-align: middle;
+            font-size: 0.92rem;
+            color: var(--erp-slate-700);
+            border-color: var(--erp-slate-200);
+            transition: background-color 0.15s ease;
+        }
+
+        .erp-table tbody tr:hover td {
+            background-color: var(--erp-slate-100);
+        }
+
+        .erp-product-name {
+            font-weight: 600;
+            color: var(--erp-navy-dark);
+        }
+
+        .erp-price-text {
+            font-weight: 600;
+            color: var(--erp-slate-900);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .erp-remark-text {
+            color: var(--erp-slate-500);
+            font-size: 0.87rem;
+        }
+
+        /* 分類 Badge */
+        .erp-badge-cat {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.32rem 0.65rem;
+            border-radius: var(--erp-radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid transparent;
+        }
+
+        .cat-snack {
+            background-color: var(--erp-warning-bg);
+            color: var(--erp-warning-text);
+            border-color: #fde68a;
+        }
+
+        .cat-dairy {
+            background-color: var(--erp-info-bg);
+            color: var(--erp-info-text);
+            border-color: #bae6fd;
+        }
+
+        .cat-drink {
+            background-color: #ede9fe;
+            color: #5b21b6;
+            border-color: #ddd6fe;
+        }
+
+        .cat-food {
+            background-color: var(--erp-success-bg);
+            color: var(--erp-success-text);
+            border-color: #bbf7d0;
+        }
+
+        .cat-default {
+            background-color: var(--erp-slate-100);
+            color: var(--erp-slate-700);
+            border-color: var(--erp-slate-200);
+        }
+
+        /* 庫存狀態 */
+        .erp-stock-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .erp-stock-num {
+            font-weight: 700;
+        }
+
+        .erp-stock-pill {
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 0.15rem 0.5rem;
+            border-radius: 999px;
+        }
+
+        .stock-low .erp-stock-num {
+            color: var(--erp-danger-text);
+        }
+
+        .stock-low .erp-stock-pill {
+            background-color: var(--erp-danger-bg);
+            color: var(--erp-danger-text);
+        }
+
+        .stock-mid .erp-stock-num {
+            color: var(--erp-warning-text);
+        }
+
+        .stock-mid .erp-stock-pill {
+            background-color: var(--erp-warning-bg);
+            color: var(--erp-warning-text);
+        }
+
+        .stock-high .erp-stock-num {
+            color: var(--erp-success-text);
+        }
+
+        .stock-high .erp-stock-pill {
+            background-color: var(--erp-success-bg);
+            color: var(--erp-success-text);
+        }
+
+        /* 操作按鈕群組 */
+        .erp-action-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-erp-edit {
+            background-color: var(--erp-white);
+            color: var(--erp-navy-primary);
+            border: 1px solid #93c5fd;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.35rem 0.65rem;
+            border-radius: var(--erp-radius-sm);
+            transition: var(--erp-transition);
+        }
+
+        .btn-erp-edit:hover {
+            background-color: var(--erp-navy-primary);
+            border-color: var(--erp-navy-primary);
+            color: var(--erp-white);
+        }
+
+        .btn-erp-delete {
+            background-color: var(--erp-white);
+            color: var(--erp-danger-text);
+            border: 1px solid #fca5a5;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.35rem 0.65rem;
+            border-radius: var(--erp-radius-sm);
+            transition: var(--erp-transition);
+        }
+
+        .btn-erp-delete:hover {
+            background-color: #dc2626;
+            border-color: #dc2626;
+            color: var(--erp-white);
+        }
+
+        /* 分頁導覽 */
+        .erp-pagination-wrap {
+            padding: 1rem 1.5rem 1.25rem;
+            border-top: 1px solid var(--erp-slate-200);
+            background-color: #fafbfc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .erp-page-indicator {
+            font-size: 0.82rem;
+            color: var(--erp-slate-500);
+            font-weight: 500;
+        }
+
+        #pageList .page-link {
+            color: var(--erp-slate-700);
+            border-color: var(--erp-slate-200);
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 0.45rem 0.8rem;
+            margin: 0 0.15rem;
+            border-radius: var(--erp-radius-sm);
+            transition: var(--erp-transition);
+        }
+
+        #pageList .page-link:hover {
+            background-color: var(--erp-slate-100);
+            color: var(--erp-navy-dark);
+            border-color: #cbd5e1;
+        }
+
+        #pageList .page-item.active .page-link {
+            background-color: var(--erp-navy-primary);
+            border-color: var(--erp-navy-primary);
+            color: var(--erp-white);
+            box-shadow: 0 2px 6px rgba(27, 59, 111, 0.25);
+        }
+
+        /* 更新 Modal 企業表單樣式 */
+        .erp-modal .modal-content {
+            border: 1px solid var(--erp-slate-200);
+            border-radius: var(--erp-radius-lg);
+            box-shadow: 0 12px 32px rgba(15, 35, 66, 0.18);
+            overflow: hidden;
+        }
+
+        .erp-modal .modal-header {
+            background-color: var(--erp-navy-dark);
+            color: var(--erp-white);
+            padding: 1rem 1.35rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .erp-modal .modal-title {
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .erp-modal .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+            opacity: 0.8;
+        }
+
+        .erp-modal .btn-close:hover {
+            opacity: 1;
+        }
+
+        .erp-modal .modal-body {
+            padding: 1.35rem;
+            background-color: var(--erp-white);
+        }
+
+        .erp-section-tag {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--erp-slate-500);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.35rem;
+            border-bottom: 1px solid var(--erp-slate-200);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .erp-readonly-box {
+            background-color: var(--erp-slate-100) !important;
+            color: var(--erp-slate-700) !important;
+            border-color: var(--erp-slate-200) !important;
+            cursor: not-allowed;
+        }
+
+        .erp-field-label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--erp-slate-900);
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .erp-editable-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            background-color: var(--erp-info-bg);
+            color: var(--erp-info-text);
+            padding: 0.1rem 0.45rem;
+            border-radius: 4px;
+        }
+
+        .erp-readonly-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            background-color: var(--erp-slate-200);
+            color: var(--erp-slate-700);
+            padding: 0.1rem 0.45rem;
+            border-radius: 4px;
+        }
+
+        .erp-range-panel {
+            background-color: #f8fafc;
+            border: 1px solid var(--erp-slate-200);
+            border-radius: var(--erp-radius-md);
+            padding: 0.9rem 1rem;
+        }
+
+        .erp-range-num {
+            color: var(--erp-navy-primary) !important;
+            font-size: 1.35rem !important;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .form-range::-webkit-slider-thumb {
+            background: var(--erp-navy-primary);
+        }
+
+        .form-range::-moz-range-thumb {
+            background: var(--erp-navy-primary);
+        }
+
+        .erp-modal .modal-footer {
+            background-color: #f8fafc;
+            border-top: 1px solid var(--erp-slate-200);
+            padding: 0.9rem 1.35rem;
+        }
+
+        /* SweetAlert2 企業風格統一 */
+        .swal2-popup.erp-swal-popup {
+            border-radius: var(--erp-radius-md);
+            border: 1px solid var(--erp-slate-200);
+            box-shadow: var(--erp-shadow-md);
+            font-family: "Segoe UI", "Noto Sans TC", sans-serif;
+        }
+
+        .swal2-confirm.erp-swal-confirm {
+            background-color: var(--erp-navy-primary) !important;
+            border-radius: var(--erp-radius-sm) !important;
+            font-weight: 600;
+        }
+
+        .swal2-deny.erp-swal-cancel,
+        .swal2-cancel.erp-swal-cancel {
+            background-color: var(--erp-slate-500) !important;
+            border-radius: var(--erp-radius-sm) !important;
+            font-weight: 600;
+        }
+
+        /* RWD 響應式設計 */
+        @media screen and (max-width: 991.98px) {
+            .erp-page-header {
+                padding: 1rem 1.15rem;
+            }
+
+            .erp-page-title {
+                font-size: 1.25rem;
+            }
+
+            .erp-table thead th,
+            .erp-table tbody td {
+                padding: 0.75rem 0.65rem;
+                font-size: 0.86rem;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .erp-table-toolbar {
+                padding: 0.85rem 1rem;
+            }
+
+            .erp-table {
+                border: none;
+            }
+
+            .table-rwd thead {
+                display: none;
+            }
+
+            .table-rwd tbody {
+                display: block;
+                padding: 0.5rem 0.85rem 1rem;
+                background-color: var(--erp-bg-body);
+            }
+
+            .table-rwd tbody tr {
+                display: block;
+                background-color: var(--erp-white);
+                border: 1px solid var(--erp-slate-200);
+                border-left: 4px solid var(--erp-navy-primary);
+                border-radius: var(--erp-radius-md);
+                margin-top: 0.85rem;
+                box-shadow: var(--erp-shadow-sm);
+                overflow: hidden;
+            }
+
+            .table-rwd tbody tr td {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.75rem;
+                padding: 0.65rem 0.9rem;
+                border-bottom: 1px solid var(--erp-slate-100);
+                text-align: right;
+            }
+
+            .table-rwd tbody tr td:last-child {
+                border-bottom: none;
+                background-color: #f8fafc;
+            }
+
+            .table-rwd tbody tr td::before {
+                content: attr(data-th);
+                font-size: 0.82rem;
+                font-weight: 700;
+                display: inline-block;
+                text-align: left;
+                color: var(--erp-slate-500);
+                flex-shrink: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 企業 ERP 頂部導覽列 -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary bg-dark navbar-dark erp-navbar">
+        <div class="container-fluid px-lg-4">
+            <a class="navbar-brand" href="20261126-ch8-form-CRUD-ai02.html">
+                <i class="fa-solid fa-layer-group text-info"></i>
+                <span>NexusERP</span>
+                <span class="erp-brand-badge">INVENTORY</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="20261126-ch8-form-CRUD-ai02.html">
+                            <i class="fa-solid fa-gauge-high"></i>
+                            <span>首頁</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="20261110-ch8-forms-CRUD-C-ai01.html">
+                            <i class="fa-solid fa-circle-plus"></i>
+                            <span>產品建檔</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="20261110-ch8-forms-CRUD-R_ai01.html">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                            <span>產品列表</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-xl">
+        <!-- 頁面標題、麵包屑導覽與功能說明 -->
+        <section class="erp-page-header" aria-label="頁面資訊">
+            <div class="erp-breadcrumb">
+                <a href="20261126-ch8-form-CRUD-ai02.html"><i class="fa-solid fa-house"></i> 系統首頁</a>
+                <span><i class="fa-solid fa-chevron-right fa-xs"></i></span>
+                <span>庫存與商品管理</span>
+                <span><i class="fa-solid fa-chevron-right fa-xs"></i></span>
+                <strong class="text-dark">產品列表與庫存監控</strong>
+            </div>
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <h1 class="erp-page-title">
+                        <i class="fa-solid fa-table-list text-primary"></i>
+                        <span>產品列表與庫存管理</span>
+                    </h1>
+                    <p class="erp-page-desc">
+                        檢視企業產品主檔、即時掌握庫存水位與庫存總值，並可進行單價/數量調整或資料下架刪除。
+                    </p>
+                </div>
+                <div>
+                    <a href="20261110-ch8-forms-CRUD-C-ai01.html" class="btn-erp-header-action">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>前往產品建檔</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 統計資訊卡片區（依據 API 實際資料動態計算） -->
+        <section class="row g-3 mt-1" aria-label="庫存統計摘要">
+            <div class="col-6 col-lg-3">
+                <div class="erp-kpi-card">
+                    <div class="erp-kpi-top">
+                        <div>
+                            <div class="erp-kpi-label">產品總數</div>
+                            <div class="erp-kpi-value" id="kpi-total-products">0</div>
+                        </div>
+                        <div class="erp-kpi-icon icon-navy">
+                            <i class="fa-solid fa-cube"></i>
+                        </div>
+                    </div>
+                    <div class="erp-kpi-sub">已建檔品項總數（筆）</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="erp-kpi-card">
+                    <div class="erp-kpi-top">
+                        <div>
+                            <div class="erp-kpi-label">庫存總量</div>
+                            <div class="erp-kpi-value" id="kpi-total-qty">0</div>
+                        </div>
+                        <div class="erp-kpi-icon icon-info">
+                            <i class="fa-solid fa-warehouse"></i>
+                        </div>
+                    </div>
+                    <div class="erp-kpi-sub">全品項現存單位總數（個）</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="erp-kpi-card">
+                    <div class="erp-kpi-top">
+                        <div>
+                            <div class="erp-kpi-label">庫存總價值</div>
+                            <div class="erp-kpi-value" id="kpi-total-value">NT$ 0</div>
+                        </div>
+                        <div class="erp-kpi-icon icon-success">
+                            <i class="fa-solid fa-sack-dollar"></i>
+                        </div>
+                    </div>
+                    <div class="erp-kpi-sub">依單價 × 數量估算總值</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="erp-kpi-card">
+                    <div class="erp-kpi-top">
+                        <div>
+                            <div class="erp-kpi-label">低庫存產品數</div>
+                            <div class="erp-kpi-value" id="kpi-low-stock">0</div>
+                        </div>
+                        <div class="erp-kpi-icon icon-warning">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                    </div>
+                    <div class="erp-kpi-sub">庫存數量 &lt; 20 警戒品項</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 產品資料管理表格卡片 -->
+        <section class="erp-table-card">
+            <div class="erp-table-toolbar">
+                <h2 class="erp-table-toolbar-title">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <span>產品主檔明細表</span>
+                </h2>
+                <span class="text-muted small" id="erp-record-summary">載入資料中...</span>
+            </div>
+
+            <div class="table-responsive-md">
+                <table class="table table-bordered erp-table table-rwd">
+                    <thead>
+                        <tr>
+                            <th width="18%">產品名稱</th>
+                            <th width="14%" class="text-end">產品價格</th>
+                            <th width="18%" class="text-center">產品數量 / 庫存狀態</th>
+                            <th width="14%" class="text-center">產品分類</th>
+                            <th width="20%">產品備註</th>
+                            <th width="16%" class="text-center">操作功能</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mytbody">
+                        <tr>
+                            <td data-th="產品名稱">XXXX</td>
+                            <td data-th="產品價格">XXXX</td>
+                            <td data-th="產品數量 / 庫存狀態">XXXX</td>
+                            <td data-th="產品分類">XXXX</td>
+                            <td data-th="產品備註">XXXX</td>
+                            <td data-th="操作功能">
+                                <button class="btn btn-warning" data-bs-toggle="modal"
+                                    data-bs-target="#updateModal">更新</button>
+                                <button class="btn btn-danger">刪除</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 分頁導覽 -->
+            <div class="erp-pagination-wrap">
+                <nav aria-label="Page navigation example">
+                    <ul class="pagination justify-content-center mb-0" id="pageList">
+                        <li class="page-item"><a class="page-link" href="#">Previous</a></li>
+                        <li class="page-item"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                    </ul>
+                </nav>
+                <div class="erp-page-indicator" id="erp-page-status">第 1 頁</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- updateModal -->
+    <div class="modal fade erp-modal" id="updateModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+        aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>產品價格與庫存更新</span>
+                    </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="erp-section-tag">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>產品基本資料（唯讀欄位）</span>
+                    </div>
+
+                    <div class="mb-3 form-floating">
+                        <input type="text" class="form-control form-control-lg erp-readonly-box" placeholder=""
+                            id="pname" disabled value="餅乾02">
+                        <label for="pname" class="form-label">產品名稱(字數2-6字數)</label>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-sm-6">
+                            <div class="erp-field-label">
+                                <span>產品分類</span>
+                                <span class="erp-readonly-badge">唯讀</span>
+                            </div>
+                            <select name="" id="category" class="form-select erp-readonly-box" disabled>
+                                <option value="" class="text-center" disabled>---產品分類---</option>
+                                <option value="零食" selected>零食</option>
+                                <option value="乳製品">乳製品</option>
+                                <option value="飲料">飲料</option>
+                                <option value="食品">食品</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="erp-field-label">
+                                <span>產品備註</span>
+                                <span class="erp-readonly-badge">唯讀</span>
+                            </div>
+                            <textarea disabled id="remark" rows="1"
+                                class="form-control erp-readonly-box">避免陽光直射</textarea>
+                        </div>
+                    </div>
+
+                    <div class="erp-section-tag mt-3">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>庫存與單價調整（可編輯欄位）</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="erp-field-label">
+                            <label for="price" class="form-label mb-0">價格(1-100)</label>
+                            <span class="erp-editable-badge"><i class="fa-solid fa-pen"></i> 可編輯</span>
+                        </div>
+                        <div class="input-group">
+                            <span class="input-group-text fw-bold">NT$</span>
+                            <input type="number" class="form-control form-control-lg" id="price" min="1" max="100"
+                                value="50">
+                        </div>
+                        <div class="valid-feedback">價格符合規定</div>
+                        <div class="invalid-feedback">價格不符合規定</div>
+                    </div>
+
+                    <div class="mb-2 erp-range-panel">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <label for="num" class="form-label mb-0 fw-semibold">
+                                數量: <span class="h2 text-danger fw-bold erp-range-num" id="num-text">50</span> 個
+                            </label>
+                            <span class="erp-editable-badge"><i class="fa-solid fa-pen"></i> 可編輯</span>
+                        </div>
+                        <input type="range" class="form-range" min="1" max="100" step="1" value="50" id="num">
+                        <div class="d-flex justify-content-between text-muted small">
+                            <span class="fw-bold">1</span>
+                            <span class="fw-bold">100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" id="updateModal-btn-update">確認更新</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-4.0.0.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        const pageSize = 5;
+        let page = 1;
+        let productData = []; //儲存API取得的所有資料
+
+        let flag_price = true;
+        let uid = "";
+
+        const erpSwal = Swal.mixin({
+            customClass: {
+                popup: "erp-swal-popup",
+                confirmButton: "erp-swal-confirm",
+                denyButton: "erp-swal-cancel",
+                cancelButton: "erp-swal-cancel"
+            },
+            buttonsStyling: true
+        });
+
+        $(function () {
+            //取得資料  GET API
+            $.ajax({
+                type: "GET",
+                url: "http://localhost:3000/product",
+                dataType: "json",
+                success: showdata,
+                error: function () {
+                    $("#erp-record-summary").text("無法連接後端API");
+                    erpSwal.fire({
+                        title: "讀取失敗",
+                        text: "無法連接後端API。",
+                        icon: "error"
+                    });
+                }
+            });
+
+            //監聽點擊頁碼
+            $("#pageList").on("click", ".page-link", function (e) {
+                e.preventDefault();
+                console.log($(this).data("page"));
+                page = Number($(this).data("page"));
+
+                //重新顯示畫面
+                showdata(productData);
+            });
+
+            //監聽更新按鈕
+            $("#mytbody").on("click", ".btn-update", function () {
+                console.log($(this).data("id"));
+                const id = $(this).data("id");
+                uid = $(this).data("id");
+
+                //傳遞至後端API 取得資料
+                $.ajax({
+                    type: "GET",
+                    url: "http://localhost:3000/product/" + id,
+                    dataType: "json",
+                    success: showUpdateData,
+                    error: function () {
+                        erpSwal.fire({
+                            title: "讀取失敗",
+                            text: "無法連接後端API。",
+                            icon: "error"
+                        });
+                    }
+                });
+            });
+
+            //監聽產品數量range
+            $("#num").on("input", function () {
+                $("#num-text").text($(this).val());
+            });
+
+            //監聽 價格price
+            $("#price").on("change", function () {
+                const price = Number($(this).val());
+                if (price >= 1 && price <= 100) {
+                    $(this).removeClass("is-invalid");
+                    $(this).addClass("is-valid");
+                    flag_price = true;
+                } else {
+                    $(this).removeClass("is-valid");
+                    $(this).addClass("is-invalid");
+                    flag_price = false;
+                }
+            });
+
+            //監聽確認更新按鈕 #updateModal-btn-update
+            $("#updateModal-btn-update").on("click", function () {
+                if (!flag_price) {
+                    erpSwal.fire({
+                        title: "更新失敗",
+                        text: "價格欄位錯誤!",
+                        icon: "error"
+                    });
+                    return;
+                }
+
+                //取得表單資料
+                const price = Number($("#price").val());
+                const num = Number($("#num").val());
+
+                //轉換成json格
+                const jsonData = {
+                    price: price,
+                    num: num
+                }
+
+                console.log(JSON.stringify(jsonData));
+
+                //傳遞至後端，執行更新步驟 
+                $.ajax({
+                    type: "PATCH",
+                    url: "http://localhost:3000/product/" + uid,
+                    dataType: "json",
+                    data: JSON.stringify(jsonData),
+                    contentType: "application/json",
+                    success: function (data) {
+                        console.log("更新成功: ", data);
+                        //關閉 modal
+                        bootstrap.Modal.getInstance(document.getElementById("updateModal")).hide();
+
+                        erpSwal.fire({
+                            title: "更新成功",
+                            text: "產品資料已更新。",
+                            icon: "success"
+                        });
+
+                        //重新取得產品列表
+                        $.ajax({
+                            type: "GET",
+                            url: "http://localhost:3000/product",
+                            dataType: "json",
+                            success: showdata
+                        });
+                    },
+                    error: function () {
+                        erpSwal.fire({
+                            title: "更新失敗",
+                            text: "無法更新產品資料!",
+                            icon: "error"
+                        });
+                    }
+                });
+            });
+
+            //監聽刪除按鈕.btn-delete
+            $("#mytbody").on("click", ".btn-delete", function () {
+                console.log($(this).data("id"));
+                const did = $(this).data("id"); //for delete
+
+                //詢問確認是否除
+                erpSwal.fire({
+                    title: "確認刪除嗎?",
+                    showDenyButton: true,
+                    showCancelButton: false,
+                    confirmButtonText: "確認",
+                    denyButtonText: `取消`,
+                    icon: "question"
+                }).then((result) => {
+                    /* Read more about isConfirmed, isDenied below */
+                    if (result.isConfirmed) {
+                        //傳送did 至後端API執行刪除
+                        $.ajax({
+                            type: "DELETE",
+                            url: "http://localhost:3000/product/" + did,
+                            dataType: "json",
+                            success: function (data) {
+                                console.log(data);
+
+                                erpSwal.fire({
+                                    title: "刪除成功",
+                                    text: "產品資料已刪除。",
+                                    icon: "success"
+                                });
+
+                                //重新取得產品列表
+                                $.ajax({
+                                    type: "GET",
+                                    url: "http://localhost:3000/product",
+                                    dataType: "json",
+                                    success: function (data) {
+                                        //避免刪除後導致頁碼錯誤
+                                        const totalPage = Math.ceil(data.length / pageSize);
+                                        if (page > totalPage) {
+                                            page = Math.max(1, totalPage);
+                                        }
+                                        showdata(data);
+                                    }
+                                });
+                            },
+                            error: function () {
+                                erpSwal.fire({
+                                    title: "刪除失敗",
+                                    text: "無法刪除產品資料!",
+                                    icon: "error"
+                                });
+                            }
+                        });
+                    }
+                    else if (result.isDenied) erpSwal.fire("放棄刪除", "", "info");
+                });
+            });
+        });
+
+        // 依 API 實際資料更新上方統計資訊卡片
+        function updateSummaryCards(data) {
+            const list = Array.isArray(data) ? data : [];
+            const totalProducts = list.length;
+            let totalQty = 0;
+            let totalValue = 0;
+            let lowStockCount = 0;
+
+            list.forEach(function (item) {
+                const qty = Number(item.num) || 0;
+                const price = Number(item.price) || 0;
+                totalQty += qty;
+                totalValue += qty * price;
+                if (qty < 20) {
+                    lowStockCount += 1;
+                }
+            });
+
+            $("#kpi-total-products").text(totalProducts.toLocaleString("zh-TW"));
+            $("#kpi-total-qty").text(totalQty.toLocaleString("zh-TW"));
+            $("#kpi-total-value").text("NT$ " + totalValue.toLocaleString("zh-TW"));
+            $("#kpi-low-stock").text(lowStockCount.toLocaleString("zh-TW"));
+            $("#erp-record-summary").text("共 " + totalProducts.toLocaleString("zh-TW") + " 筆產品紀錄");
+        }
+
+        // 依產品分類回傳 Badge 標籤
+        function getCategoryBadge(category) {
+            let cls = "cat-default";
+            let icon = "fa-tag";
+
+            if (category === "零食") {
+                cls = "cat-snack";
+                icon = "fa-cookie-bite";
+            } else if (category === "乳製品") {
+                cls = "cat-dairy";
+                icon = "fa-cheese";
+            } else if (category === "飲料") {
+                cls = "cat-drink";
+                icon = "fa-bottle-water";
+            } else if (category === "食品") {
+                cls = "cat-food";
+                icon = "fa-utensils";
+            }
+
+            return `<span class="erp-badge-cat ${cls}"><i class="fa-solid ${icon}"></i><span>${category}</span></span>`;
+        }
+
+        // 依產品數量回傳庫存狀態
+        function getStockStatusHTML(num) {
+            const qty = Number(num) || 0;
+            let stateClass = "stock-high";
+            let statusLabel = "庫存充足";
+
+            if (qty < 20) {
+                stateClass = "stock-low";
+                statusLabel = "低庫存";
+            } else if (qty < 50) {
+                stateClass = "stock-mid";
+                statusLabel = "庫存適中";
+            }
+
+            return `
+                <div class="erp-stock-wrap ${stateClass}">
+                    <span class="erp-stock-num">${qty.toLocaleString("zh-TW")}</span>
+                    <span class="text-muted small">個</span>
+                    <span class="erp-stock-pill">${statusLabel}</span>
+                </div>
+            `;
+        }
+
+        function showdata(data) {
+            console.log(data);
+            productData = data;
+
+            updateSummaryCards(data);
+
+            //分頁
+            const pageData = pagination(data, pageSize, page);
+
+            $("#mytbody").empty();
+            pageData.forEach(function (item) {
+                const formattedPrice = "NT$ " + Number(item.price).toLocaleString("zh-TW");
+                const categoryBadge = getCategoryBadge(item.category);
+                const stockHTML = getStockStatusHTML(item.num);
+
+                let srtHTML = `<tr>
+                                    <td data-th="產品名稱"><span class="erp-product-name">${item.name}</span></td>
+                                    <td data-th="產品價格" class="text-md-end"><span class="erp-price-text">${formattedPrice}</span></td>
+                                    <td data-th="產品數量 / 庫存狀態" class="text-md-center">${stockHTML}</td>
+                                    <td data-th="產品分類" class="text-md-center">${categoryBadge}</td>
+                                    <td data-th="產品備註"><span class="erp-remark-text">${item.remark}</span></td>
+                                    <td data-th="操作功能" class="text-md-center">
+                                        <div class="erp-action-group justify-content-end justify-content-md-center">
+                                            <button class="btn btn-warning btn-erp-edit btn-update" data-bs-toggle="modal" data-bs-target="#updateModal" data-id="${item.id}"><i class="fa-solid fa-pen-to-square"></i> 更新</button>
+                                            <button class="btn btn-danger btn-erp-delete btn-delete" data-id="${item.id}"><i class="fa-solid fa-trash-can"></i> 刪除</button>
+                                        </div>
+                                    </td>
+                                </tr>`;
+                $("#mytbody").append(srtHTML);
+            });
+
+            //產生頁碼
+            const totalPage = Math.ceil(data.length / pageSize);
+            $("#pageList").empty();
+
+            //上一頁
+            if (page > 1) {
+                $("#pageList").append(`<li class="page-item"><a class="page-link" href="#" data-page="${page - 1}"><i class="fa-solid fa-angle-left"></i> 上一頁</a></li>`);
+            }
+
+            //頁碼
+            for (let i = 1; i <= totalPage; i++) {
+                let active = (i === page) ? "active" : "";
+
+                let strHTML = `<li class="page-item ${active}"><a class="page-link" href="#" data-page="${i}">${i}</a></li>`;
+                $("#pageList").append(strHTML);
+            }
+
+            //下一頁
+            if (page < totalPage) {
+                $("#pageList").append(`<li class="page-item"><a class="page-link" href="#" data-page="${page + 1}">下一頁 <i class="fa-solid fa-angle-right"></i></a></li>`);
+            }
+
+            if (totalPage > 0) {
+                $("#erp-page-status").text("目前位於第 " + page + " 頁 ／ 共 " + totalPage + " 頁");
+            } else {
+                $("#erp-page-status").text("目前無分頁資料");
+            }
+        }
+
+        function showUpdateData(data) {
+            console.log(data);
+
+            //將資料擺入updateModal
+            $("#pname").val(data.name);
+            $("#price").val(data.price);
+            $("#num").val(data.num);
+            $("#num-text").text(data.num);
+            $("#category").val(data.category);
+            $("#remark").val(data.remark);
+        }
+
+        function pagination(data, pageSize, page) {
+            const start = (page - 1) * pageSize;
+            const end = start + pageSize;
+
+            return data.slice(start, end);
+        }
+    </script>
+</body>
+
+</html>
